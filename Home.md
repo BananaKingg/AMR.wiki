@@ -17,23 +17,23 @@
 
 - Turn towards goal pubished on ```/maze_goal_master```
    - To do so: get orientation of bot (transform quaternion to euler coordinates from ```/odom```) -> angle1
-   - Get orientation of goal to origin (```numpy.arctan2```) of goal
-   - Turn bot until both values are the same
+   - Get orientation of goal to origin (```numpy.arctan2```) of goal -> angle2
+   - Turn bot until both values (angle1 & angle2) are the same
 - check if any obstacle is in the way (smaller distance at the sides accepted than at the front)
-- if no obstacle: drive till one is reached and remember position at the obstacle for circle detection
+- if no obstacle: drive untill one is reached and remember the position of the obstacle for circle detection
 - to overcome obstacle:
    - go through laserdata until a jump in distances between two following values is found
    - take the angle of the greater distance (= edge of obstacle) and distance value of scanner to calculate a new goal point
-      - ![calculate_coordinates_of_new_point](/uploads/e193eec9eb00b984cbb22e917fa2b987/calculate_coordinates_of_new_point.jpg)
-      - The sought point can be calculated by taking the x-coordinate of the current position + side a of triangle and analogously for the y-coordinate
-   - as long as no new distance is in the way: drive
+      - [![Calculate coordinates of new point](/uploads/e193eec9eb00b984cbb22e917fa2b987/calculate_coordinates_of_new_point.jpg "Calculate coordinates of new point")](/uploads/e193eec9eb00b984cbb22e917fa2b987/calculate_coordinates_of_new_point.jpg)
+      - The sought point can be calculated by taking the `x-coordinate of the current position + side A of triangle` and analogously for the y-coordinate
+   - as long as no new obstacle is in the way: drive
 - repeat these steps 
 - saving a position checks if that position has already been visited; if so:
    - orient to goal from publisher and remember orientation
-   - save '```total_angle_turned```'
-   - as long as ```total_angle_turned < 360```:
-      - turn till you can drive
-      - drive till next obstacle and turn again
+   - save `total_angle_turned`
+   - as long as `total_angle_turned < 360`:
+      - turn untill you can drive
+      - drive untill next obstacle and turn again
 
 
 # Useful Links [\[Top\]](#table-of-contents)
